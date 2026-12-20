@@ -1,0 +1,9 @@
+Terraform Commands :
+
+1.) Terraform init
+2.) Terraform plan
+3.) Terraform apply
+4.) Terraform apply --auto-approve
+5.) Terraform destroy
+6.) Terraform destroy --auto-approve
+7.) Terraform validation
