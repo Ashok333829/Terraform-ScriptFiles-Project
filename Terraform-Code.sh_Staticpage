@@ -1,0 +1,319 @@
+#!/bin/bash
+
+yum update -y
+yum install -y httpd
+systemctl enable --now httpd
+systemctl start httpd
+
+cat << 'EOF' > /var/www/html/index.html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AshokDevOps World</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #07152e;
+    color: white;
+    overflow-x: hidden;
+}
+
+/* Navigation */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 8%;
+    background: rgba(10,25,55,0.85);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(12px);
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #42d9ff;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: #42d9ff;
+}
+
+/* Hero */
+.hero {
+    min-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 50px 20px;
+    background:
+    radial-gradient(circle at 50% 40%,
+    #174b94 0%, #07152e 65%);
+}
+
+.hero h1 {
+    font-size: clamp(38px, 7vw, 70px);
+    margin-bottom: 20px;
+    animation: slideDown 1s ease;
+}
+
+.hero h1 span {
+    color: #42d9ff;
+}
+
+.hero p {
+    font-size: 18px;
+    color: #c4d8f5;
+    max-width: 650px;
+    line-height: 1.8;
+    animation: fadeIn 2s ease;
+}
+
+.btn {
+    margin-top: 30px;
+    padding: 14px 32px;
+    background: linear-gradient(90deg,#007cf0,#00dfd8);
+    border-radius: 30px;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    transition: .4s;
+}
+
+.btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 25px #00dfff;
+}
+
+/* Sections */
+section {
+    padding: 75px 8%;
+    text-align: center;
+}
+
+.section-title {
+    font-size: 35px;
+    margin-bottom: 40px;
+    color: #42d9ff;
+}
+
+/* Cards */
+.container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+    gap: 25px;
+}
+
+.card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(66,217,255,.3);
+    border-radius: 18px;
+    padding: 35px 20px;
+    transition: .4s;
+}
+
+.card:hover {
+    transform: translateY(-12px);
+    background: rgba(0,124,240,.2);
+    box-shadow: 0 10px 30px rgba(0,200,255,.15);
+}
+
+.card h3 {
+    color: #42d9ff;
+    margin-bottom: 15px;
+    font-size: 22px;
+}
+
+.card p {
+    color: #c4d8f5;
+    line-height: 1.7;
+}
+
+/* Workflow */
+.workflow {
+    background: #0b2041;
+}
+
+.workflow-box {
+    max-width: 800px;
+    margin: auto;
+    line-height: 2.5;
+    font-size: 19px;
+}
+
+.workflow-box span {
+    color: #42d9ff;
+    font-weight: bold;
+}
+
+/* Contact */
+.contact p {
+    color: #c4d8f5;
+    margin: 15px;
+}
+
+/* Footer */
+footer {
+    background: #030b1c;
+    padding: 25px;
+    text-align: center;
+    color: #9bb4d5;
+}
+
+/* Animations */
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-40px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Mobile */
+@media(max-width:650px) {
+    nav {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav a {
+        margin: 0 7px;
+        font-size: 13px;
+    }
+
+    .hero {
+        min-height: 75vh;
+    }
+
+    section {
+        padding: 55px 6%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">AshokDevOps</div>
+    <div>
+        <a href="#home">Home</a>
+        <a href="#tools">Tools</a>
+        <a href="#workflow">Workflow</a>
+        <a href="#contact">Contact</a>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<div class="hero" id="home">
+    <h1>Welcome to <span>AshokDevOps World</span></h1>
+    <p>
+        Explore the world of Cloud Computing, DevOps Engineering,
+        Automation and Continuous Integration & Deployment.
+        Build your future with modern technologies.
+    </p>
+    <a href="#tools" class="btn">Explore Technologies</a>
+</div>
+
+<!-- Tools Section -->
+<section id="tools">
+    <h2 class="section-title">DevOps Technologies</h2>
+
+    <div class="container">
+
+        <div class="card">
+            <h3>🐧 Linux</h3>
+            <p>Learn Linux commands, shell scripting, server administration and automation.</p>
+        </div>
+
+        <div class="card">
+            <h3>🔧 Git & GitHub</h3>
+            <p>Manage source code, repositories, branches and collaborative development.</p>
+        </div>
+
+        <div class="card">
+            <h3>☁️ AWS Cloud</h3>
+            <p>Deploy scalable applications using EC2, S3, IAM, VPC and Load Balancers.</p>
+        </div>
+
+        <div class="card">
+            <h3>🐳 Docker</h3>
+            <p>Build, package and run applications using container technology.</p>
+        </div>
+
+        <div class="card">
+            <h3>⚙️ Jenkins</h3>
+            <p>Automate software builds, testing and continuous deployment pipelines.</p>
+        </div>
+
+        <div class="card">
+            <h3>🏗️ Terraform</h3>
+            <p>Provision and manage cloud infrastructure using Infrastructure as Code.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- Workflow -->
+<section class="workflow" id="workflow">
+    <h2 class="section-title">Real-Time DevOps Workflow</h2>
+
+    <div class="workflow-box">
+        <span>Developer</span> ↓
+        <br>
+        <span>Git / GitHub</span> ↓
+        <br>
+        <span>Jenkins CI/CD</span> ↓
+        <br>
+        <span>Maven Build</span> ↓
+        <br>
+        <span>Docker Container</span> ↓
+        <br>
+        <span>AWS EC2 Deployment</span> ↓
+        <br>
+        <span>Live Application</span>
+    </div>
+</section>
+
+<!-- Contact -->
+<section class="contact" id="contact">
+    <h2 class="section-title">Let's Connect</h2>
+    <p>Welcome to AshokDevOps World!</p>
+    <p>Learn | Build | Automate | Deploy</p>
+    <a href="https://www.linkedin.com/" target="_blank"
+       class="btn">Connect on LinkedIn</a>
+</section>
+
+<footer>
+    <p>© 2026 AshokDevOps World | Designed with HTML & CSS</p>
+</footer>
+
+</body>
+</html>
+EOF
