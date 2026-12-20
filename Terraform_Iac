@@ -1,0 +1,144 @@
+#Provider aws_provider
+provider "aws" {
+  region = "us-west-1"
+}
+
+#Creating vpc
+resource "aws_vpc" "prod-vpc" {
+  cidr_block = "10.81.0.0/16"
+
+  tags = {
+   Names ="application-vpc" 
+  }
+}
+
+#Creating a Igw
+resource "aws_internet_gateway" "proc-igw" {
+  
+  vpc_id = aws_vpc.prod-vpc.id
+
+  tags = {
+   Name= "application-igw" 
+  }
+
+}
+
+#Creating a public RT
+resource "aws_route_table" "prod-rt" {
+  vpc_id = aws_vpc.prod-vpc.id
+
+  route {
+    cidr_block = "0.0.0.0/0"
+    gateway_id = aws_internet_gateway.proc-igw.id
+  }
+
+  tags = {
+   Name="application-rt" 
+  }
+}
+
+#Creating a public subnet
+resource "aws_subnet" "prod-sn" {
+    vpc_id = aws_vpc.prod-vpc.id
+    cidr_block = "10.81.1.0/24"
+
+    tags = {
+     Name="application-sn" 
+    }
+}
+
+#Creating a Association_sn
+resource "aws_route_table_association" "prod-rta" {
+    subnet_id = aws_subnet.prod-sn.id
+    route_table_id = aws_route_table.prod-rt.id
+}
+
+#Creating a SG
+resource "aws_security_group" "prod-sg" {
+  
+  name = "prod-sg"
+  description = "Allow all ports and Traffic for 20,22,80,443"
+  vpc_id = aws_vpc.prod-vpc.id
+
+  ingress {
+    from_port = 20
+    to_port = 20
+    protocol = "tcp"
+    cidr_blocks  = ["0.0.0.0/0"]
+  }
+    ingress {
+    from_port = 22
+    to_port = 22
+    protocol = "tcp"
+    cidr_blocks  = ["0.0.0.0/0"]
+  }
+    ingress {
+    from_port = 80
+    to_port = 80
+    protocol = "tcp"
+    cidr_blocks  = ["0.0.0.0/0"]
+  }
+    ingress {
+    from_port = 443
+    to_port = 443
+    protocol = "tcp"
+    cidr_blocks  = ["0.0.0.0/0"]
+  }
+    egress {
+    from_port = 0
+    to_port = 0
+    protocol = "-1"
+    cidr_blocks  = ["0.0.0.0/0"]
+  }
+
+  tags = {
+   Name="application-sg" 
+  }
+}
+
+#Creating a Network_interface
+resource "aws_network_interface" "prod-ni" {
+  subnet_id = aws_subnet.prod-sn.id
+  private_ips = ["10.81.1.24"] 
+  security_groups = [ aws_security_group.prod-sg.id ]
+
+  tags = {
+   Name="application-ni" 
+  }
+}
+
+#Creating a EIP
+resource "aws_eip" "prod-eip" {
+  
+  domain = "vpc"
+  network_interface = aws_network_interface.prod-ni.id
+  associate_with_private_ip = "10.81.1.24"
+
+  tags = {
+   Name="application-eip" 
+  }
+
+}
+
+#Creating EC2-instance _ user_data
+resource "aws_instance" "prod-instance" {
+  ami = "ami-0c08b6da45cd6eedd"
+  instance_type = "t3.micro"
+  key_name = "Easekey"
+  count = 1
+
+  primary_network_interface {
+    network_interface_id = aws_network_interface.prod-ni.id
+  }
+
+  user_data = file("code.sh")
+
+  tags = {
+   Name ="application-instance" 
+  }
+
+}
+
+output "public-ip" {
+  value = aws_eip.prod-eip.public_ip
+}
